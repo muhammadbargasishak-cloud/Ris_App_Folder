@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Petrosea | Retase Input System - Vale Pomalaa</title>
+<style>
+  :root{
+    --green:#006838; --green-dark:#004B2A; --green-light:#8DC63F;
+    --yellow:#FFD200; --grey:#f4f6f5; --line:#d9e0dc; --txt:#1f2d27;
+  }
+  *{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;-webkit-tap-highlight-color:transparent;}
+  body{margin:0;background:var(--grey);color:var(--txt);}
+
+  header{background:linear-gradient(90deg,var(--green-dark),var(--green));
+    color:#fff;padding:10px 16px;display:flex;align-items:center;gap:12px;
+    position:sticky;top:0;z-index:50;box-shadow:0 2px 6px rgba(0,0,0,.2);}
+  .logo{background:#fff;color:var(--green-dark);font-weight:800;border-radius:6px;
+    padding:6px 10px;font-size:14px;letter-spacing:1px;}
+  header h1{font-size:16px;margin:0;font-weight:600;flex:1;}
+  header h1 small{display:block;font-size:11px;font-weight:400;opacity:.85;}
+  .badge-offline{background:var(--yellow);color:#333;font-size:11px;font-weight:700;
+    padding:3px 8px;border-radius:20px;}
+
+  .wrap{max-width:1200px;margin:0 auto;padding:14px;}
+  .card{background:#fff;border-radius:12px;padding:18px;margin-bottom:14px;
+    box-shadow:0 1px 4px rgba(0,0,0,.08);}
+  .card h2{margin:0 0 14px;font-size:15px;color:var(--green-dark);
+    border-left:4px solid var(--green-light);padding-left:8px;}
+
+  label{display:block;font-size:12px;font-weight:600;margin-bottom:4px;color:#556;}
+  label .opt{font-weight:400;color:#8a9a93;font-size:11px;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;}
+  select,input,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;
+    font-size:14px;background:#fff;font-family:inherit;}
+  textarea{resize:vertical;min-height:80px;line-height:1.5;}
+  select:focus,input:focus,textarea:focus{outline:none;border-color:var(--green);}
+
+  .btn{border:none;border-radius:8px;padding:12px 18px;font-size:14px;font-weight:700;
+    cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:6px;justify-content:center;}
+  .btn-primary{background:var(--green);color:#fff;}
+  .btn-primary:active{background:var(--green-dark);}
+  .btn-yellow{background:var(--yellow);color:#333;}
+  .btn-outline{background:#fff;color:var(--green-dark);border:1.5px solid var(--green);}
+  .btn-danger{background:#e14b4b;color:#fff;}
+  .btn-lg{width:100%;padding:16px;font-size:16px;}
+  .hide{display:none!important;}
+
+  .sessionbar{display:flex;flex-wrap:wrap;gap:8px;background:var(--green-dark);
+    color:#fff;border-radius:10px;padding:10px 14px;margin-bottom:14px;font-size:13px;}
+  .sessionbar b{color:var(--yellow);}
+  .sessionbar span{background:rgba(255,255,255,.12);padding:3px 10px;border-radius:20px;}
+
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px;}
+  .kpi{background:#fff;border-radius:10px;padding:12px;text-align:center;
+    box-shadow:0 1px 4px rgba(0,0,0,.08);border-top:3px solid var(--green-light);}
+  .kpi .num{font-size:24px;font-weight:800;color:var(--green-dark);}
+  .kpi .lbl{font-size:11px;color:#667;text-transform:uppercase;letter-spacing:.5px;}
+
+  .equip-current{text-align:center;border:2px solid var(--green);border-radius:12px;
+    padding:18px;margin-bottom:12px;}
+  .equip-current .dt{font-size:30px;font-weight:800;color:var(--green-dark);letter-spacing:2px;}
+  .equip-current .ct{font-size:12px;color:#778;margin-top:4px;}
+  .equip-current .dump{font-size:12px;color:var(--green);font-weight:700;margin-top:6px;}
+  .bigtap{background:var(--green);color:#fff;border:none;border-radius:16px;
+    width:100%;padding:34px;font-size:22px;font-weight:800;cursor:pointer;
+    box-shadow:0 4px 0 var(--green-dark);}
+  .bigtap:active{transform:translateY(3px);box-shadow:0 1px 0 var(--green-dark);}
+  .dprow{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px;}
+  .dprow .pn{flex:0 0 32px;height:32px;margin-top:4px;border-radius:50%;color:#fff;font-weight:800;
+    display:flex;align-items:center;justify-content:center;font-size:14px;}
+  .dprow .pn.p1{background:#006838;} .dprow .pn.p2{background:#0a7f8c;} .dprow .pn.p3{background:#FFD200;color:#333;} .dprow .pn.p4{background:#6b4fa0;} .dprow .pn.p5{background:#d9631e;}
+  .dprow .pf{flex:1;min-width:0;} .dprow .pf input{margin-top:6px;}
+  .taps{display:grid;gap:12px;}
+  .tapbtn{border:none;border-radius:14px;padding:20px 16px;cursor:pointer;color:#fff;width:100%;
+    display:flex;justify-content:space-between;align-items:center;gap:10px;text-align:left;
+    font-size:18px;font-weight:800;}
+  .tapbtn small{display:block;font-size:12px;font-weight:600;opacity:.92;margin-top:3px;word-break:break-word;}
+  .tapbtn .cnt{font-size:28px;flex:0 0 auto;}
+  .tapbtn.t1{background:#006838;box-shadow:0 4px 0 #004B2A;}
+  .tapbtn.t2{background:#0a7f8c;box-shadow:0 4px 0 #065a63;}
+  .tapbtn.t3{background:#FFD200;color:#333;box-shadow:0 4px 0 #b89800;}
+  .tapbtn.t4{background:#6b4fa0;box-shadow:0 4px 0 #4a3570;}
+  .tapbtn.t5{background:#d9631e;box-shadow:0 4px 0 #9c4511;}
+  .tapbtn .pt{display:block;font-size:11px;font-weight:600;opacity:.9;margin-top:3px;letter-spacing:.3px;}
+  .tapbtn:active{transform:translateY(3px);box-shadow:none;}
+  .tapbtn.off{opacity:.45;}
+  .tapbtn:disabled{cursor:not-allowed;filter:grayscale(.6);}
+  .tapbtn:disabled:active{transform:none;box-shadow:inherit;}
+  .matrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;}
+  .matbtn{border:2px solid var(--line);background:#fff;color:var(--txt);border-radius:10px;padding:12px 6px;
+    font-size:14px;font-weight:700;cursor:pointer;text-align:center;}
+  .matbtn.on{background:var(--green);border-color:var(--green-dark);color:#fff;box-shadow:0 3px 0 var(--green-dark);}
+  .matwarn{color:#b3261e;font-size:12px;font-weight:600;margin-top:6px;}
+  .mat-tag{display:inline-block;background:#eef5f0;border:1px solid var(--line);border-radius:10px;padding:1px 8px;font-size:12px;font-weight:700;color:var(--green-dark);}
+  .taphint{text-align:center;color:#667;font-size:12px;margin:8px 0 0;}
+
+  .timeline{margin-top:14px;max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:8px;}
+  .timeline table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  .timeline th{background:var(--grey);position:sticky;top:0;padding:8px;text-align:left;}
+  .timeline td{padding:8px;border-top:1px solid var(--line);}
+  .timeline td:first-child{width:40px;color:#889;font-weight:700;}
+  .timeline td.dmp{color:#667;font-size:12px;}
+  .del{color:#e14b4b;cursor:pointer;font-weight:700;}
+
+  .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:8px;max-height:460px;}
+  table.review{border-collapse:collapse;width:100%;font-size:12.5px;white-space:nowrap;}
+  table.review th{background:var(--green);color:#fff;padding:8px 10px;position:sticky;top:0;text-align:center;}
+  table.review td{padding:6px 10px;border:1px solid var(--line);text-align:center;}
+  table.review td.unit{font-weight:700;color:var(--green-dark);background:#f0f6f2;}
+  table.review td.dump{color:#456;font-size:11.5px;text-align:left;}
+  table.review td.retase{font-weight:800;background:var(--yellow);}
+  table.review tr.cont td.unit{color:#5c7a6a;font-weight:600;}
+  table.review tr.cont td{border-top:1px dashed var(--line);}
+  table.review .dim{color:#9bb0a4;}
+  table.review tr.alt td{background:#fafcfb;}
+  table.review tr.alt td.unit{background:#e9f2ec;}
+  table.review tr.dgrp td{background:var(--green-dark);color:#fff;text-align:left;font-weight:800;
+    font-size:13px;padding:9px 12px;border:1px solid var(--green-dark);letter-spacing:.2px;}
+  table.review tr.dgrp td .gsum{float:right;font-weight:600;font-size:11.5px;opacity:.9;}
+  table.review tr.dgrp.nodump td{background:#7a8a82;border-color:#7a8a82;}
+
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;}
+  .toolbar .spacer{flex:1;}
+
+  .notes-card{border:2px dashed var(--green-light);background:#f7fbf8;border-radius:12px;padding:16px;margin-top:14px;}
+  .notes-card h3{margin:0 0 4px;font-size:14px;color:var(--green-dark);}
+  .notes-ctx{font-size:11.5px;color:#678;margin-bottom:12px;}
+  .notes-ctx b{color:var(--green-dark);}
+  .saved-tag{font-size:11px;font-weight:700;color:var(--green);opacity:0;transition:.3s;}
+  .saved-tag.show{opacity:1;}
+  .chiprow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+  .chip{background:#fff;border:1px solid var(--line);border-radius:20px;padding:4px 10px;
+    font-size:11.5px;cursor:pointer;}
+  .chip:hover{border-color:var(--green);color:var(--green-dark);}
+
+  .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+    background:var(--green-dark);color:#fff;padding:12px 22px;border-radius:24px;
+    font-size:14px;font-weight:600;box-shadow:0 4px 12px rgba(0,0,0,.3);z-index:100;
+    opacity:0;transition:.3s;pointer-events:none;}
+  .toast.show{opacity:1;}
+
+  /* ===== Edit data di Preview ===== */
+  .btn-sm{padding:8px 12px;font-size:13px;}
+  .btn-on{background:var(--green);color:#fff;}
+  .edit-hint{font-size:11.5px;color:#678;margin:-4px 0 10px;}
+  table.review.editing td.ecell{background:#fffdf0;}
+  .tchip{display:inline-block;background:#fff;border:1.5px solid var(--green);color:var(--green-dark);border-radius:14px;
+    padding:3px 9px;margin:1px 0;font-weight:700;cursor:pointer;}
+  .tchip:active{background:var(--green-light);}
+  .eplus{display:inline-block;min-width:28px;color:var(--green);border:1.5px dashed var(--green-light);border-radius:14px;
+    padding:2px 8px;font-weight:800;cursor:pointer;opacity:.75;}
+  .eplus:active{background:var(--yellow);}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:90;display:flex;align-items:center;justify-content:center;padding:14px;}
+  .modalbox{background:#fff;border-radius:14px;padding:18px;width:100%;max-width:460px;max-height:92vh;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.35);}
+  .modalbox h3{margin:0 0 4px;font-size:16px;color:var(--green-dark);}
+  .modalbox .mhint{font-size:12px;color:#678;margin-bottom:12px;min-height:14px;}
+  .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .mgrid .full{grid-column:1/-1;}
+  .mgrid input.hide{display:none;}
+  .mgrid input#em_dump_lain{margin-top:6px;}
+  footer{text-align:center;font-size:11px;color:#889;padding:16px;}
+  @media(max-width:600px){ .kpis{grid-template-columns:repeat(2,1fr);} }
+  .setup-sep{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--green-dark);
+    border-bottom:1px dashed var(--line);padding-bottom:3px;margin-top:4px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">PETROSEA</div>
+  <h1>Retase Input System <small>Vale Pomalaa &middot; Head Office</small></h1>
+  <div class="badge-offline">&#9679; OFFLINE READY</div>
+</header>
+
+<div class="wrap">
+
+  <!-- ====== SCREEN 1 ====== -->
+  <div id="screen1">
+    <div class="card">
+      <h2>1 &middot; Session Setup</h2>
+      <div class="grid">
+        <div><label>Project</label><select id="s_project"></select></div>
+        <div><label>Loading Area</label><select id="s_area" onchange="toggleAreaLain()"></select></div>
+        <div id="wrapAreaLain" class="hide"><label>Tulis Nama Area</label>
+          <input id="s_area_lain" placeholder="Contoh: STP PB 6 Pad 2"></div>
+        <div><label>SPV</label><select id="s_spv"></select></div>
+        <div><label>Checker / PDC</label><select id="s_checker"></select></div>
+        <div><label>Date</label><input type="date" id="s_date"></div>
+        <div><label>Shift</label><select id="s_shift"><option>Day</option><option>Night</option></select></div>
+
+        <div class="setup-sep">Excavator &amp; Loading</div>
+        <div><label>Unit Exca</label><select id="s_exca"></select></div>
+        <div><label>CT Unit Exca <span class="opt">(isi manual)</span></label>
+          <input id="s_exca_ct" placeholder="Contoh: CT70001" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+        <div><label>Fill Factor</label><select id="s_ff"></select></div>
+        <div><label>Jumlah Bucket <span class="opt">(bebas: angka, teks, karakter)</span></label>
+          <input id="s_bucket" type="text" inputmode="text" maxlength="50" autocomplete="off" placeholder="Contoh: 6, 5-7, 6 (+1 ratakan), 5/6"></div>
+      </div>
+      <div style="margin-top:16px">
+        <button class="btn btn-primary btn-lg" onclick="startSession()">START INPUT &#10141;</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Saved Data on This Device</h2>
+      <div class="kpis">
+        <div class="kpi"><div class="num" id="db_units">0</div><div class="lbl">Units</div></div>
+        <div class="kpi"><div class="num" id="db_retase">0</div><div class="lbl">Total Retase</div></div>
+        <div class="kpi"><div class="num" id="db_checkers">0</div><div class="lbl">Checkers</div></div>
+        <div class="kpi"><div class="num" id="db_days">0</div><div class="lbl">Days</div></div>
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-outline" onclick="showReview()">Review All Data</button>
+        <button class="btn btn-yellow" onclick="exportCSV()">Export CSV</button>
+        <button class="btn btn-primary" onclick="el('csvFile').click()">Upload CSV</button>
+        <div class="spacer"></div>
+        <button class="btn btn-danger" onclick="clearAll()">Clear All</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====== SCREEN 2 ====== -->
+  <div id="screen2" class="hide">
+    <div class="sessionbar" id="sessInfo"></div>
+
+    <div class="card">
+      <h2>2 &middot; Select Equipment (DT Number)</h2>
+      <div>
+        <label>Dump Truck / Unit</label>
+        <select id="equipSelect" onchange="changeEquip()"></select>
+      </div>
+
+      <div style="margin-top:12px">
+        <label>Manual DT Number <span class="opt">(Optional &middot; ketik awalan, pilih dari saran)</span></label>
+        <div style="display:flex;gap:8px;align-items:stretch;">
+          <input id="equipCustom" placeholder="Ketik awalan: DT3, M6, 16MT, 094"
+            autocomplete="off" autocapitalize="characters" spellcheck="false" enterkeyhint="done"
+            style="flex:1;min-width:0;">
+          <button type="button" class="btn btn-outline"
+            onclick="addCustomEquip()" style="flex:0 0 auto;padding-left:16px;padding-right:16px;">
+            Add
+          </button>
+        </div>
+        <div id="equipHint" style="min-height:16px;margin-top:4px;font-size:12px;color:#5f7a6d;"></div>
+      </div>
+
+      <!-- 3 Dumping Point (tetap aktif selama sesi, tidak perlu ganti-ganti) -->
+      <div style="margin-top:14px">
+        <label>Dumping Point <span class="opt">(isi sampai 5 area; Point 1 opsional)</span></label>
+        <div id="pointsBox"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="equip-current">
+        <div class="dt" id="equipDT">DT094</div>
+        <div class="ct" id="equipCT">CT70413 &middot; Dump Truck 20 Ton</div>
+        <div class="dump" id="equipDump"></div>
+      </div>
+      <div style="margin-bottom:14px">
+        <label>Jenis Material <span class="opt">(wajib dipilih sebelum tap; bisa diganti kapan saja)</span></label>
+        <div class="matrow" id="matBox"></div>
+        <div class="matwarn" id="matWarn">&#9888; Pilih jenis material dulu</div>
+      </div>
+      <div class="taps" id="tapBox"></div>
+      <p class="taphint">Tekan tombol sesuai area tempat unit dumping. 1 kali dumping = 1 kali tekan. Jam tersimpan otomatis.</p>
+
+      <div class="kpis" style="grid-template-columns:repeat(2,1fr);margin-top:14px">
+        <div class="kpi"><div class="num" id="cur_count">0</div><div class="lbl">Retase (unit ini)</div></div>
+        <div class="kpi"><div class="num" id="cur_last">--:--</div><div class="lbl">Terakhir</div></div>
+      </div>
+
+      <div class="timeline">
+        <table><thead><tr><th>No</th><th>Jam</th><th>Dumping Area</th><th>Material</th><th>Aksi</th></tr></thead>
+        <tbody id="timelineBody"></tbody></table>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button class="btn btn-outline" onclick="backToSetup()">&#8592; Back</button>
+      <div class="spacer"></div>
+      <button class="btn btn-outline" onclick="showReview()">Preview Data</button>
+      <button class="btn btn-primary" onclick="backToSetup()">Done</button>
+    </div>
+  </div>
+
+  <!-- ====== SCREEN 3 ====== -->
+  <div id="screen3" class="hide">
+    <div class="card">
+      <h2>3 &middot; Data Review, Catatan &amp; CSV Export</h2>
+      <div class="grid" style="margin-bottom:12px">
+        <div><label>Filter Loading Area</label><select id="f_area" onchange="onFilterChange()"></select></div>
+        <div><label>Filter SPV</label><select id="f_spv" onchange="onFilterChange()"></select></div>
+        <div><label>Filter Checker</label><select id="f_checker" onchange="onFilterChange()"></select></div>
+        <div><label>Filter Date</label><select id="f_date" onchange="onFilterChange()"></select></div>
+        <div><label>Filter Shift</label><select id="f_shift" onchange="onFilterChange()"></select></div>
+        <div><label>Filter Material</label><select id="f_material" onchange="onFilterChange()"></select></div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="num" id="r_units">0</div><div class="lbl">Units</div></div>
+        <div class="kpi"><div class="num" id="r_retase">0</div><div class="lbl">Total Retase</div></div>
+        <div class="kpi"><div class="num" id="r_avg">0</div><div class="lbl">Avg / Unit</div></div>
+        <div class="kpi"><div class="num" id="r_peak">--:--</div><div class="lbl">Aktivitas Akhir</div></div>
+      </div>
+
+      <div class="toolbar">
+        <button class="btn btn-outline btn-sm" id="btnEditMode" onclick="toggleEdit()">&#9998; Mode Edit</button>
+        <button class="btn btn-outline btn-sm" onclick="openAdd()">&#65291; Tambah Retase</button>
+      </div>
+      <div class="edit-hint hide" id="editHint">Mode Edit aktif: ketuk <b>jam</b> untuk mengubah / menghapus, ketuk <b>+</b> di akhir baris DT untuk menambah retase yang lupa di-tap (urutan Data mengikuti jam).</div>
+      <div class="tablewrap">
+        <table class="review" id="reviewTable"></table>
+      </div>
+
+      <!-- ===== NOTES (Catatan Tambahan only) ===== -->
+      <div class="notes-card">
+        <h3>Catatan Tambahan <span class="saved-tag" id="savedTag">&#10003; Tersimpan</span></h3>
+        <div class="notes-ctx" id="notesCtx"></div>
+        <div id="notesOther" class="notes-ctx"></div>
+        <textarea id="n_notes" placeholder="Contoh: Hujan 10:00-11:30, 2 unit breakdown, jalan licin di simpang 3..." oninput="saveNotes()"></textarea>
+        <div class="chiprow">
+          <span class="chip" onclick="addChip('Hujan')">+ Hujan</span>
+          <span class="chip" onclick="addChip('Unit breakdown')">+ Unit breakdown</span>
+          <span class="chip" onclick="addChip('Jalan licin')">+ Jalan licin</span>
+          <span class="chip" onclick="addChip('Stop operasi')">+ Stop operasi</span>
+          <span class="chip" onclick="addChip('Antrian loading')">+ Antrian loading</span>
+          <span class="chip" onclick="addChip('Blasting')">+ Blasting</span>
+        </div>
+      </div>
+
+      <div class="toolbar" style="margin-top:14px">
+        <button class="btn btn-outline" onclick="backFromReview()">&#8592; Back</button>
+        <div class="spacer"></div>
+        <button class="btn btn-outline" onclick="el('csvFile').click()">Upload CSV</button>
+        <button class="btn btn-yellow" onclick="exportCSV()">Export CSV (Long)</button>
+        <button class="btn btn-primary" onclick="exportWideCSV()">Export CSV (Wide / Form)</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<input type="file" id="csvFile" accept=".csv,text/csv" class="hide" onchange="importCSVFile(this)">
+
+<!-- ===== MODAL EDIT / TAMBAH RETASE ===== -->
+<div class="modal hide" id="editModal" onclick="if(event.target===this)closeEdit()">
+  <div class="modalbox">
+    <h3 id="em_title">Tambah Retase</h3>
+    <div class="mhint" id="em_hint"></div>
+    <div class="mgrid">
+      <div><label>DT Number</label>
+        <input id="em_unit" list="em_dtlist" autocomplete="off" autocapitalize="characters" spellcheck="false" oninput="this.value=normDT(this.value)">
+        <datalist id="em_dtlist"></datalist></div>
+      <div><label>Jam</label><input type="time" id="em_time"></div>
+      <div><label>Tanggal</label><input type="date" id="em_date"></div>
+      <div><label>Shift</label><select id="em_shift"><option>Day</option><option>Night</option></select></div>
+      <div class="full"><label>Dumping Area</label>
+        <select id="em_dump" onchange="emDumpChange()"></select>
+        <input id="em_dump_lain" class="hide" placeholder="Tulis dumping area"></div>
+      <div class="full"><label>Material</label><select id="em_mat"></select></div>
+    </div>
+    <div class="toolbar" style="margin:14px 0 0">
+      <button class="btn btn-danger btn-sm hide" id="em_del" onclick="emDelete()">Hapus</button>
+      <div class="spacer"></div>
+      <button class="btn btn-outline btn-sm" onclick="closeEdit()">Batal</button>
+      <button class="btn btn-primary btn-sm" onclick="emSave()">Simpan</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<footer>Petrosea Retase Input System v10.4 - Android &middot; Vale Pomalaa &middot; Offline HTML &middot; Data tersimpan lokal di perangkat</footer>
+
+<script>
+/* =======================================================
+   MASTER DATA  (Data SPV, Area, Checker, dan DT.xlsx)
+======================================================= */
+const AREA_LAIN = 'Area Lainnya';
+
+const MASTER = {
+  projects: ['Vale Pomalaa','Head Office'],
+
+  loadingAreas: ['STP PB5N','MHR STP PB5N','STP SUP 01','TSP SUP 01','TSP SUP 02','TSP SUP 03',
+    'EWD PB 5.1','SDP 17','SDP 10','SDP 19','Crusher','Quarry 3','EWD PB4S2','TSP PB 1.1',
+    'EWD PB 1.4','MAR SDP 61 Seg. 2','STP PB 4N Pad 1','STP PB 4N Pad 2','STP PB 4N Pad 3','STP LMB.T',
+    AREA_LAIN],
+
+  dumpingAreas: ['STP PB5N','STP SUP 01','STP PB5 PAD 6','STP ONSPEC','MHR STP PB5N',
+    'MHR 01 STA 0+100 - 2+700','MHR 02 STA 2+700 - 4+000','TSP SUP 01','TSP SUP 02','TSP SUP 03',
+    'TSP MAR MAGAZINE','TSP PB 1.1','EWD PB 5.1','EWD PB 1.2','EWD PB 1.4','EWD PB4S2',
+    'SDP 17','SDP 10','SDP 19','Crusher','MAR SDP 61 Seg. 2','MAR Segment 3 SDP 17',
+    'STP PB 4N Pad 1','STP PB 4N Pad 2','STP PB 4N Pad 3','STP LMB.T',
+    'Support PAMA','Support LCI','Support SJS','Support KCRM', AREA_LAIN],
+
+  spv: ['Deni Bagus','Donal Aritonang','Zakaria','M. Anas P','Medy Suoth','Sarifuddin',
+    'Sayuti Karim','Lukman Khotib','Aliludin','Sugito','Raja Partogi','Rudy Susanto',
+    'Ahmad Heryil','Arif Rudianto','Suljalali','Sugeng','Gustiawan','Muhlis','Andri','Nando','Hizkia','Syahravi',
+    'Yan Matius','Martinus','Fredie','Nurwina','Markus','Adi Sutanto','Tiyo','Anggino','Eka Sandi','Mey Patulak',
+    'Carlo','Bislan','Idris','Recky','Cepi','Nana','Cami','Zem','Jusran','Holy','Zakaria','Raymond'],
+
+  checker: ['Aswansyah','Irut','Eddy Rachmat','Aswan','Rusdianto','Epan','Akhjan','Hendriawan',
+    'Paldin','Sahrul','Supriadi','Bargas','Rendy','Refilda','Indah','Sopian','M.Kasari',
+    'Sudirman','Basman','Raihan','Agus','Iyan','M.Rezky','Didi','Irawan','Erwin','Dedi Harianto',
+    'Djahrul','Suleman','Zalman','Fahmi','Ridwan','Slamet','Asman','Ilham Nur','Andika','Syahril'],
+
+  /* DT Number <-> CT Number (163 unit) */
+  units: [
+    ['DT094','CT70413'],['DTA14','CT70402'],['DTA18','CT70410'],['DTA35','CT70424'],
+    ['DTA43','CT70408'],['DT319','CT70270'],['DT318','CT70271'],['DT317','CT70272'],
+    ['DT316','CT70273'],['DT315','CT70274'],['DT314','CT70275'],['DT313','CT70276'],
+    ['DT312','CT70277'],['DT311','CT70278'],['DT310','CT70279'],['DT332','CT70286'],
+    ['DT330','CT70288'],['DT329','CT70289'],['DT326','CT70290'],['DT325','CT70291'],
+    ['DT322','CT70294'],['DT321','CT70295'],['DT320','CT70296'],['DT328','CT70297'],
+    ['DT356','CT70304'],['DT354','CT70305'],['DT353','CT70306'],['DT346','CT70313'],
+    ['DT351','CT70308'],['DT350','CT70309'],['DT349','CT70310'],['DT348','CT70311'],
+    ['DT347','CT70312'],['DT352','CT70307'],['DT345','CT70314'],['DT344','CT70315'],
+    ['DT343','CT70316'],['DT341','CT70318'],['DT338','CT70319'],['DT337','CT70320'],
+    ['DT336','CT70321'],['DT335','CT70323'],['DT327','CT70331'],['DT001','CT70373'],
+    ['DT003','CT70372'],['DT005','CT70371'],['DT008','CT70370'],['DT083','CT70368'],
+    ['DT084','CT70367'],['DT152','CT70366'],['DT167','CT70365'],['DT174','CT70364'],
+    ['DT201','CT70363'],['DT212','CT70362'],['DT300','CT70361'],['DT301','CT70360'],
+    ['DT302','CT70359'],['DT303','CT70358'],['DT304','CT70357'],['DT305','CT70356'],
+    ['DT306','CT70355'],['DT307','CT70354'],['DT308','CT70353'],['DT309','CT70352'],
+    ['DT059','CT70387'],['DT180','CT70385'],['DT227','CT70384'],['DT233','CT70383'],
+    ['DT339','CT70381'],['DT323','CT70293'],['DT324','CT70292'],['DT331','CT70287'],
+    ['DT333','CT70285'],['DT334','CT70284'],['DT384','CT70467'],['DT383','CT70468'],
+    ['DT085','CT70469'],['DT080','CT70470'],['DT058','CT70471'],['DT002','CT70472'],
+    ['DT155','CT70462'],['DT090','CT70463'],['DT298','CT70454'],['DT208','CT70455'],
+    ['DT187','CT70456'],['DT178','CT70458'],['DT173','CT70457'],['DT166','CT70459'],
+    ['DT134','CT70460'],['DT154','CT70461'],['DT391','CT70490'],['DT392','CT70489'],
+    ['DT393','CT70488'],['DT394','CT70494'],['DT395','CT70487'],['DT396','CT70486'],
+    ['DT265','CT70529'],['DT073','CT70369'],['DT077','CT70414'],
+    ['16MT0397','CT1533'],['16MT0398','CT1534'],['16MT0399','CT1535'],['16MT0400','CT1536'],
+    ['16MT0604','CT1537'],['16MT0689','CT1538'],['16MT0690','CT1539'],['16MT0691','CT1540'],
+    ['16MT0692','CT1541'],['16MT0693','CT1542'],['16MT0694','CT1543'],['16MT0695','CT1544'],
+    ['16MT0696','CT1545'],['16MT0697','CT1546'],['16MT0698','CT1547'],
+    ['M601','CT70569'],['M602','CT70568'],['M603','CT70567'],['M604','CT70566'],
+    ['M605','CT70565'],['M606','CT70564'],['M607','CT70563'],['M608','CT70562'],
+    ['M609','CT70561'],['M610','CT70560'],['M611','CT70559'],['M612','CT70558'],
+    ['M613','CT70557'],['M614','CT70556'],['M589','CT70589'],['M590','CT70618'],
+    ['M591','CT70617'],
+    ['16MT0889','CT1504'],['16MT0890','CT1505'],['16MT0891','CT1506'],['16MT0892','CT1507'],
+    ['16MT0893','CT1508'],['16MT0894','CT1509'],['16MT0895','CT1510'],['16MT0896','CT1511'],
+    ['16MT0897','CT1512'],['16MT0898','CT1513'],
+    ['DT502','CT70611'],['DT504','CT70634'],['DT505','CT70633'],['DT509','CT70606'],
+    ['DT510','CT70605'],['DT514','CT70630'],['DT515','CT70603'],['DT516','CT70602'],
+    ['DT518','CT70600'],['DT519','CT70629'],
+    ['M566','CT70919'],['M583','CT70920'],['M586','CT70921'],['M600','CT70922'],
+    ['M617','CT70923'],['M618','CT70924'],['M619','CT70925'],['M577','CT70931'],
+    ['M582','CT70932'],['M584','CT70933'],['M585','CT70934'],['M587','CT70935']
+  ],
+  materials: ['Top Soil','Waste','Limonite','Saprolite','Grabbing','Bolder','Softrock'],
+  equipType: 'Dump Truck 20 Ton',
+  excaUnits: ['20 T','30 T','35 T','50 T'],
+  fillFactor: {min:80, max:120, step:5, def:100}          // ubah step ke 1 bila ingin per 1 %
+};
+const CT_OF = {}; MASTER.units.forEach(([dt,ct])=>CT_OF[dt]=ct);
+const DT_LIST = MASTER.units.map(u=>u[0]);
+
+/* ================= STORAGE ================= */
+const KEY = 'petrosea_retase_vale_v5_android';
+const NKEY = 'petrosea_retase_notes_v5_android';
+let DB = load(KEY, []);
+let NOTES = load(NKEY, {});
+let session = null, curEquip = null, curDumping = '';
+let curMaterial = '';
+let curMatAuto = false;                      // true jika material terpilih otomatis dari memori dumping
+/* Memori: dumping area -> material terakhir dipakai (tersimpan permanen di perangkat) */
+const MKEY = 'petrosea_retase_dumpmat_v1';
+let MAT_OF_DUMP = (function(){ try{return JSON.parse(localStorage.getItem(MKEY))||{};}catch(e){return {};} })();
+function saveM(){ localStorage.setItem(MKEY, JSON.stringify(MAT_OF_DUMP)); }
+const NO_MAT = 'Tanpa Material';
+
+function load(k,d){ try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;} }
+function save(){ localStorage.setItem(KEY, JSON.stringify(DB)); }
+function saveN(){ localStorage.setItem(NKEY, JSON.stringify(NOTES)); }
+function esc(t){ return String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function opts(a){ return a.map(x=>`<option>${x}</option>`).join(''); }
+function v(id){ return document.getElementById(id).value; }
+function el(id){ return document.getElementById(id); }
+
+/* ---------- init ---------- */
+el('s_project').innerHTML = opts(MASTER.projects);
+el('s_area').innerHTML    = opts(MASTER.loadingAreas);
+el('s_spv').innerHTML     = opts(MASTER.spv);
+el('s_checker').innerHTML = opts(MASTER.checker);
+el('s_exca').innerHTML = opts(MASTER.excaUnits);
+(function(){
+  const F=MASTER.fillFactor; let h='';
+  for(let x=F.min;x<=F.max;x+=F.step) h+=`<option value="${x}%"${x===F.def?' selected':''}>${x} %</option>`;
+  el('s_ff').innerHTML=h;
+})();
+const NPOINT = 5;
+let points = Array(NPOINT).fill('');
+el('pointsBox').innerHTML = Array.from({length:NPOINT},(_,i)=>i).map(i=>`
+  <div class="dprow">
+    <div class="pn p${i+1}">${i+1}</div>
+    <div class="pf">
+      <select id="dp_sel_${i}" onchange="changeDumping(false,${i})">
+        <option value="">&mdash; Tidak diisi &mdash;</option>${opts(MASTER.dumpingAreas)}
+      </select>
+      <input id="dp_lain_${i}" class="hide" placeholder="Tulis dumping area" oninput="changeDumping(true,${i})">
+    </div>
+  </div>`).join('');
+/* ---------- AUTO DATE (waktu lokal perangkat, update tiap hari) ---------- */
+function todayLocal(){
+  const d=new Date(), p=n=>String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+}
+let dateManual = false;                      // true jika user mengubah tanggal sendiri
+let shiftManual = false;                     // true jika user mengubah shift sendiri
+let manualDay = '';                          // hari kalender saat pengisian manual (reset otomatis di hari berikutnya)
+/* Shift otomatis mengikuti jam perangkat: Day 06:00-17:59, Night 18:00-05:59 */
+function autoShift(){ const h=new Date().getHours(); return (h>=6 && h<18) ? 'Day' : 'Night'; }
+/* Tanggal otomatis: kalender perangkat, KECUALI shift Night pukul 00:00-05:59 -> tetap memakai tanggal
+   hari sebelumnya (tanggal mulai shift). Tanggal baru berlaku setelah Night selesai (06:00). */
+function autoDate(shiftVal){
+  const d=new Date(), p=n=>String(n).padStart(2,'0');
+  if(shiftVal==='Night' && d.getHours()<6) d.setDate(d.getDate()-1);
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+}
+function syncToday(){
+  const inp = el('s_date'), sh = el('s_shift');
+  const t = autoDate(autoShift());
+  if(manualDay && manualDay!==t){ dateManual=false; shiftManual=false; manualDay=''; }   // hari baru -> kembali otomatis
+  if(sh && !shiftManual && sh.value !== autoShift()) sh.value = autoShift();
+  const ad = autoDate(sh ? sh.value : autoShift());
+  if(inp && !dateManual && inp.value !== ad) inp.value = ad;
+}
+el('s_date').addEventListener('change', ()=>{ dateManual = (el('s_date').value !== autoDate(el('s_shift').value)); if(dateManual) manualDay=autoDate(autoShift()); });
+el('s_shift').addEventListener('change', ()=>{ shiftManual = (el('s_shift').value !== autoShift()); if(shiftManual) manualDay=autoDate(autoShift()); syncToday(); });
+syncToday();
+setInterval(syncToday, 30000);               // cek tiap 30 detik (ganti hari tengah malam)
+document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) syncToday(); });
+window.addEventListener('focus', syncToday);
+refreshDbStats();
+
+function toggleAreaLain(){
+  el('wrapAreaLain').classList.toggle('hide', v('s_area')!==AREA_LAIN);
+}
+
+/* ---------- SESSION ---------- */
+function startSession(){
+  let area = v('s_area');
+  if(area===AREA_LAIN){
+    const t = el('s_area_lain').value.trim();
+    if(!t){ toast('Mohon tulis nama Area Lainnya'); el('s_area_lain').focus(); return; }
+    area = t;
+  }
+  const bk = normBucket(v('s_bucket'));
+  el('s_bucket').value = bk;
+  syncToday();
+  session = { project:v('s_project'), area, spv:v('s_spv'),
+    checker:v('s_checker'), date:v('s_date'), shift:v('s_shift'),
+    exca:v('s_exca'), excaCT:v('s_exca_ct').trim().toUpperCase(), ff:v('s_ff'), bucket:bk };
+  enterSession(null);
+}
+/* Jumlah Bucket: isian bebas (angka, teks, karakter apa pun). Hanya dirapikan: spasi ganda/baris baru -> 1 spasi, dipangkas 50 karakter. */
+function normBucket(raw){
+  return String(raw==null?'':raw).replace(/\s+/g,' ').trim().slice(0,50);
+}
+/* Di CSV: angka biasa (6) ditulis apa adanya. Isian yang bisa "dibaca pintar" Excel/Sheets sebagai tanggal/angka
+   (5-7, 1/2, 007, 1E3) atau diawali = + - @ (dianggap rumus) dibungkus ="..." agar tetap tampil sebagai teks. */
+function bucketCsv(b){
+  const t=String(b==null?'':b).replace(/\s+/g,' ').trim();
+  if(t==='') return '';
+  if(/^(0|[1-9]\d{0,14})$/.test(t)) return t;                          // angka bulat biasa
+  if(/^[=+\-@]/.test(t) || /^[\d\s.,:\/\-+eE%]+$/.test(t))
+    return '="'+t.replace(/"/g,'""')+'"';                               // jaga tetap teks
+  return t;                                                             // teks biasa (aman, di-quote otomatis oleh csv() bila perlu)
+}
+/* Kebalikan bucketCsv saat import CSV */
+function bucketFromCsv(raw){
+  let t=String(raw==null?'':raw).trim();
+  const m=t.match(/^="([\s\S]*)"$/);
+  if(m) t=m[1].replace(/""/g,'"');
+  return normBucket(t);
+}
+let customEquips = [];                       // DT manual yang pernah ditambahkan (ikut tersimpan)
+function enterSession(equip){
+  el('equipSelect').innerHTML =
+    customEquips.map(u=>`<option value="${esc(u)}">${esc(u)}  (manual)</option>`).join('') +
+    MASTER.units.map(([dt,ct])=>`<option value="${dt}">${dt}  (${ct})</option>`).join('');
+  const ok = equip && [...el('equipSelect').options].some(o=>o.value===equip);
+  curEquip = ok ? equip : DT_LIST[0];
+  el('equipSelect').value = curEquip;
+  renderSessInfo();
+  go('screen2'); renderMaterial(); changeDumping(); changeEquip();
+}
+function renderSessInfo(){
+  el('sessInfo').innerHTML =
+    `<span><b>Project:</b> ${session.project}</span>
+     <span><b>Loading Area:</b> ${session.area}</span>
+     <span><b>SPV:</b> ${session.spv}</span>
+     <span><b>Checker:</b> ${session.checker}</span>
+     <span><b>Date:</b> ${session.date}</span>
+     <span><b>Shift:</b> ${session.shift}</span>`+
+    (session.bucket?`<span><b>Bucket:</b> ${esc(session.bucket)}</span>`:'');
+}
+
+/* Session Setup yang diubah setelah sesi berjalan: otomatis disimpan, dan seluruh data retase
+   di sesi itu ikut diperbarui sehingga Preview & Export CSV memakai input terbaru. */
+function syncSessionFromForm(){
+  if(!session || restoring) return;
+  let area = v('s_area');
+  if(area===AREA_LAIN){ area = el('s_area_lain').value.trim() || session.area; }
+  let bk = normBucket(v('s_bucket'));
+  const ns = { project:v('s_project'), area, spv:v('s_spv'), checker:v('s_checker'),
+    date:v('s_date'), shift:v('s_shift'),
+    exca:v('s_exca'), excaCT:v('s_exca_ct').trim().toUpperCase(), ff:v('s_ff'), bucket:bk };
+  const F=['project','area','spv','checker','date','shift','exca','excaCT','ff','bucket'];
+  if(F.every(f=>String(ns[f]==null?'':ns[f])===String(session[f]==null?'':session[f]))) return;
+  const oldKey = coreKey(session);
+  DB.forEach(r=>{ if(coreKey(r)===oldKey) F.forEach(f=>{ r[f]=ns[f]; }); });
+  session = ns;
+  save(); saveState();
+  renderSessInfo(); if(curEquip) renderTimeline();
+  refreshDbStats();
+}
+
+function renderMaterial(){
+  el('matBox').innerHTML = MASTER.materials.map(m=>
+    `<button type="button" class="matbtn${m===curMaterial?' on':''}" onclick="setMaterial('${m}')">${m}</button>`).join('');
+  el('matWarn').classList.toggle('hide', !!curMaterial);
+}
+function setMaterial(m){ curMaterial = m; curMatAuto = false; renderMaterial(); renderTaps(); saveState(); }
+
+function changeDumping(fromInput,idx){
+  for(let i=0;i<NPOINT;i++){
+    const sel=v('dp_sel_'+i), inp=el('dp_lain_'+i);
+    inp.classList.toggle('hide', sel!==AREA_LAIN);
+    points[i] = sel===AREA_LAIN ? inp.value.trim() : sel;
+    if(sel===AREA_LAIN && !fromInput && idx===i) inp.focus();
+  }
+  curDumping = points[0];
+  saveState();
+  const act = points.map((p,i)=>p?'P'+(i+1)+': '+p:'').filter(Boolean);
+  el('equipDump').textContent = act.length ? 'Dumping \u2192 '+act.join('  |  ') : '';
+  renderTaps();
+}
+function renderTaps(){
+  if(!session||!curEquip) return;
+  const mine = DB.filter(r=>sameSession(r)&&r.unit===curEquip);
+  el('tapBox').innerHTML = Array.from({length:NPOINT},(_,i)=>i).map(i=>{
+    const area = points[i];
+    const off = !area;                       // tombol mati jika dumping area belum dipilih
+    const cnt = area ? mine.filter(r=>(r.dumping||'')===area).length : 0;
+    const name = area || 'Point '+(i+1)+' belum dipilih';
+    return `<button type="button" class="tapbtn t${i+1}${off?' off':''}" ${off?'disabled aria-disabled="true"':''} onclick="addRetase(${i})">
+      <span>&#65291; ${name}<span class="pt">TAP POINT ${i+1}${area&&MAT_OF_DUMP[area]?' \u00B7 '+MAT_OF_DUMP[area]:''}</span></span>
+      <span class="cnt">${cnt}</span></button>`;
+  }).join('');
+}
+
+function changeEquip(){
+  curEquip = v('equipSelect');
+  saveState();
+
+  const knownCT = CT_OF[curEquip] || '';
+
+  el('equipDT').textContent = curEquip;
+  el('equipCT').textContent = (knownCT ? knownCT+' \u00B7 ' : '') + MASTER.equipType;
+
+  renderTimeline();
+}
+/* ---------- DT MANUAL: OTOMATIS (tanpa tombol Add) ---------- */
+const AUTO_MATCH_DELAY = 300;    // ms: unit yang sudah ada -> langsung terpilih setelah jeda singkat
+const AUTO_NEW_DELAY   = 1500;   // ms: unit baru (belum ada di daftar) -> otomatis ditambahkan setelah berhenti mengetik
+const AUTO_NEW_MINLEN  = 4;      // minimal karakter agar unit baru ikut otomatis (mencegah input setengah jadi)
+let autoEquipT = null;
+
+function normDT(x){ return String(x||'').toUpperCase().replace(/\s+/g,''); }
+/* Cari unit yang sudah ada: kode penuh (DT094) atau tanpa awalan (094, A14, 601, 0397) selama unik */
+function findKnownEquip(code){
+  if(!code) return '';
+  const all = [...el('equipSelect').options].map(o=>o.value);
+  if(all.includes(code)) return code;
+  const hits = all.filter(u=>u.replace(/^(DT|16MT|M)/,'')===code);
+  return hits.length===1 ? hits[0] : '';
+}
+function selectEquip(u, isNew){
+  const sel = el('equipSelect');
+  if(isNew){
+    sel.add(new Option(u+'  (manual)', u), sel.options[0]);
+    if(!customEquips.includes(u)) customEquips.unshift(u);
+  }
+  sel.value = u;
+  changeEquip();
+}
+/* silent=true: dipakai pemicu otomatis (tidak menampilkan peringatan jika kosong) */
+function commitEquip(silent){
+  clearTimeout(autoEquipT);
+  const input = el('equipCustom');
+  const code = normDT(input.value);
+  if(!code){ if(!silent){ toast('Masukkan DT Number terlebih dahulu'); input.focus(); } return; }
+  const known = findKnownEquip(code);
+  if(known){
+    selectEquip(known, false);
+    toast('Equipment '+known+' dipilih');
+  } else {
+    selectEquip(code, true);
+    toast('Equipment '+code+' ditambahkan');
+  }
+  input.value = ''; el('equipHint').textContent = ''; { const b=el('equipSugBar'); if(b){ b.style.display='none'; b.innerHTML=''; } }
+  if(silent) input.blur();                   // tutup keyboard agar tombol TAP terlihat
+}
+function addCustomEquip(){ commitEquip(false); }   // tombol Add tetap berfungsi
+
+/* Saran berdasarkan awalan: kode penuh (DT3 -> DT300..DT399) atau tanpa awalan (3, A1, 06) */
+function suggestEquip(code){
+  if(!code) return [];
+  const all = [...el('equipSelect').options].map(o=>o.value);
+  return all.filter(u=>u.startsWith(code) || u.replace(/^(DT|16MT|M)/,'').startsWith(code))
+            .sort((a,b)=>a.localeCompare(b,undefined,{numeric:true}));
+}
+const SUG_MAX = 15;                           // jumlah chip maksimal di atas keyboard (ketik lagi untuk mempersempit)
+let sugTap = false;                           // true sesaat setelah chip diketuk
+(function(){
+  const input = el('equipCustom'), hint = el('equipHint');
+
+  /* Baris saran yang menempel tepat di atas keyboard perangkat */
+  const bar = document.createElement('div');
+  bar.id = 'equipSugBar';
+  bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9999;display:none;'+
+    'background:#e9efec;border-top:1px solid #c5d3cb;padding:8px 8px 6px;box-shadow:0 -2px 8px rgba(0,0,0,.12);';
+  document.body.appendChild(bar);
+
+  const vv = window.visualViewport;
+  function place(){                           // naikkan baris sebesar tinggi keyboard
+    const kb = vv ? (window.innerHeight - vv.height - vv.offsetTop) : 0;
+    bar.style.bottom = Math.max(0, kb) + 'px';
+  }
+  if(vv){ vv.addEventListener('resize', place); vv.addEventListener('scroll', place); }
+  window.addEventListener('resize', place);
+
+  function hideSug(){ bar.style.display='none'; bar.innerHTML=''; }
+  function renderSug(list){
+    if(!list.length){ hideSug(); return; }
+    const shown = list.slice(0, SUG_MAX), more = list.length - shown.length;
+    bar.innerHTML =
+      '<div style="display:flex;flex-wrap:wrap;gap:6px;">' +
+      shown.map(u=>`<div class="sugchip" data-u="${esc(u)}" style="padding:9px 12px;border-radius:18px;background:#fff;border:1px solid #b9c9c0;font-weight:700;font-size:14px;line-height:1.1;text-align:center;">${esc(u)}<div style="font-weight:400;font-size:10px;color:#6b7f75;margin-top:2px;">${esc(CT_OF[u]||'manual')}</div></div>`).join('') +
+      '</div>' +
+      (more>0 ? `<div style="margin-top:6px;font-size:11px;color:#6b7f75;">+${more} unit lain &mdash; ketik lebih lanjut untuk mempersempit</div>` : '');
+    bar.style.display = 'block';
+    place();
+  }
+  function pick(e){
+    const c = e.target.closest('.sugchip'); if(!c) return;
+    e.preventDefault();                       // cegah kolom kehilangan fokus sebelum terpilih
+    sugTap = true; clearTimeout(autoEquipT);
+    input.value = c.dataset.u;
+    hideSug(); commitEquip(true);
+    setTimeout(()=>{ sugTap = false; }, 500);
+  }
+  bar.addEventListener('touchstart', pick, {passive:false});
+  bar.addEventListener('mousedown', pick);
+
+  input.addEventListener('input', ()=>{
+    const clean = normDT(input.value);
+    if(input.value !== clean) input.value = clean;       // otomatis huruf besar, tanpa spasi
+    clearTimeout(autoEquipT);
+    if(!clean){ hint.textContent=''; hideSug(); return; }
+    const sug = suggestEquip(clean);
+    const known = findKnownEquip(clean);
+    // Pilih otomatis hanya jika cocok & tidak ada kandidat lain yang masih mungkin dimaksud
+    if(known && sug.length<=1){
+      hideSug();
+      hint.textContent = '\u2713 '+known+(CT_OF[known]?' \u00B7 '+CT_OF[known]:'')+' \u2014 terpilih otomatis\u2026';
+      autoEquipT = setTimeout(()=>commitEquip(true), AUTO_MATCH_DELAY);
+    } else if(sug.length){
+      hint.textContent = known ? '\u2713 '+known+' cocok persis \u2014 tekan Enter/Add atau pilih saran' : '';
+      renderSug(sug);
+    } else {
+      hideSug();
+      if(clean.length >= AUTO_NEW_MINLEN){
+        hint.textContent = '+ '+clean+' belum ada di daftar \u2014 akan ditambahkan sebagai manual\u2026';
+        autoEquipT = setTimeout(()=>commitEquip(true), AUTO_NEW_DELAY);
+      } else hint.textContent = '';
+    }
+  });
+  input.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); commitEquip(false); hideSug(); } });
+  // Keluar dari kolom: sembunyikan saran; proses hanya jika cocok persis / benar-benar unit baru
+  input.addEventListener('blur', ()=>setTimeout(()=>{ if(!sugTap) hideSug(); }, 200));
+  input.addEventListener('change', ()=>setTimeout(()=>{
+    if(sugTap) return;
+    const c = normDT(input.value); if(!c) return;
+    if(findKnownEquip(c) || !suggestEquip(c).length) commitEquip(true);
+  }, 250));
+  input.addEventListener('focus', ()=>{ place(); if(normDT(input.value)) input.dispatchEvent(new Event('input')); });
+})();
+
+/* ---------- RETASE ---------- */
+function addRetase(p){
+  p = p||0;
+  const area = points[p]||'';
+  if(!area){ toast('Pilih dumping area untuk Point '+(p+1)+' dulu'); return; }
+  // Material: pilihan manual terbaru > memori dumping yang sama (otomatis) > wajib pilih
+  const remembered = MAT_OF_DUMP[area] || '';
+  let mat = '';
+  if(curMaterial && !curMatAuto) mat = curMaterial;
+  else if(remembered)            mat = remembered;
+  if(!mat){ toast('Pilih Jenis Material dulu untuk '+area); el('matBox').scrollIntoView({block:'center',behavior:'smooth'}); return; }
+  if(mat!==remembered){ MAT_OF_DUMP[area]=mat; saveM(); }
+  curMaterial = mat; curMatAuto = true;      // setelah tap: dumping lain tidak ikut memakai material ini tanpa disadari
+  renderMaterial(); saveState();
+  const now=new Date();
+  const time=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  const n = DB.filter(r=>sameSession(r)&&r.unit===curEquip).length;
+  const ctValue = CT_OF[curEquip] || '';
+
+  DB.push({...session, unit:curEquip, ct:ctValue, dumping:area, material:mat,
+           no:n+1, time, ts:now.getTime()});
+  save(); renderTimeline(); refreshDbStats();
+  toast('Retase tersimpan \u00B7 '+curEquip+' ['+mat+'] @ '+time+(area?' \u2192 '+area:''));
+}
+function delRetase(ts){
+  DB=DB.filter(r=>r.ts!==ts);
+  DB.filter(r=>sameSession(r)&&r.unit===curEquip).sort((a,b)=>a.ts-b.ts).forEach((r,i)=>r.no=i+1);
+  save(); renderTimeline(); refreshDbStats();
+}
+function renderTimeline(){
+  const rows=DB.filter(r=>sameSession(r)&&r.unit===curEquip).sort((a,b)=>a.ts-b.ts);
+  el('timelineBody').innerHTML = rows.length
+    ? rows.map(r=>`<tr><td>${r.no}</td><td>${r.time}</td>
+        <td class="dmp">${r.dumping||'&mdash;'}</td>
+        <td><span class="mat-tag">${r.material||'&mdash;'}</span></td>
+        <td><span class="del" onclick="delRetase(${r.ts})">&#10005; hapus</span></td></tr>`).join('')
+    : `<tr><td colspan="5" style="text-align:center;color:#889;padding:20px">Belum ada retase &mdash; tekan tombol hijau.</td></tr>`;
+  el('cur_count').textContent = rows.length;
+  el('cur_last').textContent = rows.length? rows[rows.length-1].time : '--:--';
+  renderTaps();
+}
+/* Hitungan & nomor retase per DT mengikuti Project/Area/SPV/Checker/Tanggal/Shift.
+   Mengubah Exca/CT/Fill Factor/Bucket tidak membuat hitungan DT yang sama mulai dari 0 lagi. */
+function sameSession(r){
+  return coreKey(r)===coreKey(session);
+}
+
+/* ---------- REVIEW ---------- */
+let reviewFrom = 'screen1';                   // halaman asal sebelum Preview (screen1 = Setup, screen2 = Input Retase)
+function showReview(){
+  const cs = currentScreen();
+  if(cs && cs!=='screen3') reviewFrom = cs;
+  buildFilters(); onFilterChange(); go('screen3');
+}
+/* Back dari Preview: kembali ke halaman asal. Session Setup (tanggal, SPV, checker, dll) tetap terisi & aktif. */
+function backFromReview(){
+  if(reviewFrom==='screen2' && session){
+    go('screen2'); renderMaterial(); changeDumping(); changeEquip();
+  } else { backToSetup(); }
+}
+let pendingFilters = null;                    // filter yang dipulihkan setelah halaman dibuka ulang
+function buildFilters(){
+  ['area','spv','checker','date','shift','material'].forEach(k=>{
+    const id='f_'+k, cur=pendingFilters ? (pendingFilters[id]||'') : el(id).value;
+    const vals=[...new Set(DB.map(r=>k==='material'?(r.material||NO_MAT):r[k]))].sort();
+    el(id).innerHTML='<option value="">Semua</option>'+opts(vals);
+    if(vals.includes(cur)) el(id).value=cur;
+  });
+  pendingFilters = null;
+}
+/* Penyeragaman nama Dumping Area: spasi dirapikan & huruf besar/kecil disamakan dengan master
+   ("crusher", "CRUSHER ", "Crusher" -> "Crusher"). Nama manual yang sama ditulis seragam. */
+function canonRows(data){
+  const norm=x=>String(x==null?'':x).trim().replace(/\s+/g,' ');
+  const master=new Map(); MASTER.dumpingAreas.forEach(d=>{ if(d!==AREA_LAIN) master.set(d.toLowerCase(),d); });
+  const seen=new Map();
+  return data.map(r=>{
+    const n=norm(r.dumping); if(!n) return r.dumping===''||r.dumping==null?r:{...r,dumping:''};
+    const k=n.toLowerCase();
+    let c=master.get(k);
+    if(!c){ if(!seen.has(k)) seen.set(k,n); c=seen.get(k); }
+    return c===r.dumping ? r : {...r, dumping:c};
+  });
+}
+function filtered(){
+  const f={area:v('f_area'),spv:v('f_spv'),checker:v('f_checker'),date:v('f_date'),shift:v('f_shift'),material:v('f_material')};
+  return canonRows(DB.filter(r=>Object.keys(f).every(k=>!f[k]||(k==='material'?(r.material||NO_MAT):r[k])===f[k])));
+}
+function notesKey(){
+  return [v('f_area'),v('f_spv'),v('f_checker'),v('f_date'),v('f_shift')].map(x=>x||'*').join('|');
+}
+function onFilterChange(){ renderReview(); loadNotes(); saveState(); }
+
+/* Group rows by DT Number + Dumping Area.
+   One DT can have several dumping areas in a day -> one row each. */
+const NO_DUMP = '\u2014';
+/* URUTAN TETAP (Preview & Export): Dumping Area sesuai urutan master (area manual setelahnya,
+   tanpa dumping paling akhir) -> DT Number urut angka (DT2 sebelum DT10) -> Material -> waktu tap */
+function dumpRank(d){
+  if(!d) return 99999;
+  const i = MASTER.dumpingAreas.indexOf(d);
+  return (i>=0 && d!==AREA_LAIN) ? i : 1000;
+}
+function natCmp(a,b){ return String(a||'').localeCompare(String(b||''), undefined, {numeric:true, sensitivity:'base'}); }
+function cmpRow(a,b){
+  return dumpRank(a.dumping)-dumpRank(b.dumping)
+      || natCmp(a.dumping,b.dumping)
+      || natCmp(a.unit,b.unit)
+      || natCmp(a.material,b.material)
+      || (a.ts-b.ts);
+}
+function groupRows(data, forPreview){
+  const map = new Map();               // "unit||dumping" -> rows[]
+  data.forEach(r=>{
+    const k = r.unit+'||'+(r.dumping||'')+'||'+(r.material||'');
+    if(!map.has(k)) map.set(k,[]);
+    map.get(k).push(r);
+  });
+  const out=[];
+  map.forEach((rows,k)=>{
+    const [unit,dumping,material]=k.split('||');
+    out.push({ unit, dumping, material, rows: rows.sort((a,b)=>a.ts-b.ts) });
+  });
+  if(forPreview) out.sort((a,b)=> cmpRow(a.rows[0], b.rows[0]));      // Preview: per Dumping Area
+  else           out.sort((a,b)=> a.unit.localeCompare(b.unit) || a.rows[0].ts-b.rows[0].ts );  // Export: urutan asli
+  return out;
+}
+
+/* Kolom Data = URUTAN TAP (bukan slot 30 menit):
+   Tap pertama sebuah DT -> Data 1, tap kedua -> Data 2, dst. Setiap tap menempati 1 kolom berikutnya.
+   Jumlah kolom Data mengikuti DT dengan tap terbanyak. */
+function tapCells(rows){            // tiap elemen = 1 tap (jam), urut waktu
+  return rows.slice().sort((a,b)=>a.ts-b.ts).map(r=>r.time);
+}
+const MIN_COLS = 24;   // header Data 1..24 selalu tampil; bertambah otomatis bila ada DT dengan tap lebih banyak
+function dataCols(groups){ return Math.max(MIN_COLS, ...groups.map(g=>g.rows.length)); }
+
+function renderReview(){
+  const data=filtered();
+  const groups=groupRows(data, true);           // khusus Preview: urut Dumping -> DT -> Material -> waktu
+  rvGroups=groups;
+  el('reviewTable').classList.toggle('editing', editMode);
+  // Tiap kolom Data = tap ke-n dari DT tersebut (1 tap = 1 kolom). Mode Edit menambah 1 kolom untuk tombol +.
+  const maxCols=Math.max(dataCols(groups), editMode?Math.max(...groups.map(g=>g.rows.length),0)+1:0);
+  const ncol=maxCols+3;
+  let head='<tr><th>DT Number</th><th>Material</th>';
+  for(let i=1;i<=maxCols;i++) head+=`<th>Data ${i}</th>`;
+  head+='<th>Retase</th></tr>';
+
+  // kelompokkan per dumping area
+  const sections=[];
+  groups.forEach(g=>{
+    let sec=sections[sections.length-1];
+    if(!sec || sec.dumping!==g.dumping){ sec={dumping:g.dumping, items:[]}; sections.push(sec); }
+    sec.items.push(g);
+  });
+
+  let body='',total=0,lastTs=0;
+  sections.forEach(sec=>{
+    const secTotal = sec.items.reduce((a,g)=>a+g.rows.length,0);
+    const secUnits = new Set(sec.items.map(g=>g.unit)).size;
+    body+=`<tr class="dgrp${sec.dumping?'':' nodump'}"><td colspan="${ncol}">`
+        + `\u{1F4CD} ${sec.dumping||'Tanpa Dumping Area'}`
+        + `<span class="gsum">${secUnits} DT &middot; ${secTotal} retase</span></td></tr>`;
+    sec.items.forEach((g,idx)=>{
+      total+=g.rows.length;
+      lastTs=Math.max(lastTs, g.rows[g.rows.length-1].ts);
+      body+=`<tr${idx%2?' class="alt"':''}>`
+          + `<td class="unit">${g.unit}</td>`
+          + `<td><span class="mat-tag">${g.material||NO_DUMP}</span></td>`;
+      if(editMode){
+        const gi=groups.indexOf(g);
+        for(let i=0;i<maxCols;i++){
+          const r=g.rows[i];
+          body+='<td class="ecell">'+(r
+            ? `<span class="tchip" onclick="openEdit(${r.ts})">${r.time}</span>`
+            : (i===g.rows.length ? `<span class="eplus" onclick="openAddSlot(${gi},${i})">+</span>` : ''))+'</td>';
+        }
+      } else {
+        for(let i=0;i<maxCols;i++){ body+=`<td>${g.rows[i]?g.rows[i].time:NO_DUMP}</td>`; }
+      }
+      body+=`<td class="retase">${g.rows.length}</td></tr>`;
+    });
+  });
+  el('reviewTable').innerHTML = head + (body||`<tr><td colspan="${ncol}" style="padding:20px;color:#889">Tidak ada data</td></tr>`);
+  const units=new Set(data.map(r=>r.unit)).size;
+  el('r_units').textContent=units;
+  el('r_retase').textContent=total;
+  el('r_avg').textContent=units?(total/units).toFixed(1):0;
+  el('r_peak').textContent=lastTs? new Date(lastTs).toTimeString().slice(0,5):'--:--';
+}
+
+
+/* ---------- EDIT DATA DI PREVIEW (tambah / ubah / hapus retase yang terlupa di-tap) ---------- */
+let editMode=false, rvGroups=[], emCtx=null;
+function toggleEdit(){
+  editMode=!editMode;
+  el('btnEditMode').classList.toggle('btn-on',editMode);
+  el('btnEditMode').innerHTML=editMode?'&#10003; Mode Edit (aktif)':'&#9998; Mode Edit';
+  el('editHint').classList.toggle('hide',!editMode);
+  renderReview();
+}
+function renumberAll(){
+  const grp=new Map();
+  DB.forEach(r=>{ const k=coreKey(r)+'##'+r.unit; if(!grp.has(k)) grp.set(k,[]); grp.get(k).push(r); });
+  grp.forEach(list=>list.sort((a,b)=>a.ts-b.ts).forEach((r,i)=>{ r.no=i+1; }));
+}
+function uniqTs(ts, exclude){
+  while(DB.some(r=>r.ts===ts && r.ts!==exclude)) ts++;      // ts harus unik (dipakai sebagai ID baris)
+  return ts;
+}
+function emFill(unit,time,date,shift,dump,mat){
+  el('em_dtlist').innerHTML=[...new Set([...DT_LIST,...customEquips,...DB.map(r=>r.unit)])].map(u=>`<option value="${esc(u)}">`).join('');
+  el('em_unit').value=unit||''; el('em_time').value=time||''; el('em_date').value=date||''; el('em_shift').value=shift||'Day';
+  const known=MASTER.dumpingAreas.includes(dump||'');
+  el('em_dump').innerHTML='<option value="">\u2014 Tanpa Dumping Area \u2014</option>'+MASTER.dumpingAreas.map(d=>`<option value="${esc(d)}">${esc(d)}</option>`).join('');
+  el('em_dump').value = dump ? (known?dump:AREA_LAIN) : '';
+  el('em_dump_lain').value = (dump && !known) ? dump : '';
+  emDumpChange(true);
+  const ms=[...MASTER.materials]; if(mat && !ms.includes(mat)) ms.push(mat);
+  el('em_mat').innerHTML='<option value="">\u2014 Tanpa Material \u2014</option>'+ms.map(m=>`<option value="${esc(m)}">${esc(m)}</option>`).join('');
+  el('em_mat').value=mat||'';
+}
+function emDumpChange(silent){
+  const lain=el('em_dump').value===AREA_LAIN;
+  el('em_dump_lain').classList.toggle('hide',!lain);
+  if(lain && !silent) el('em_dump_lain').focus();
+}
+function hhmm(ms){ const d=new Date(ms), p=n=>String(n).padStart(2,'0'); return p(d.getHours())+':'+p(d.getMinutes()); }
+function openModal(){ el('editModal').classList.remove('hide'); }
+function closeEdit(){ el('editModal').classList.add('hide'); emCtx=null; }
+
+/* Ubah / hapus retase yang sudah ada */
+function openEdit(ts){
+  const r=DB.find(x=>x.ts===ts); if(!r){ toast('Data tidak ditemukan'); return; }
+  emCtx={mode:'edit',ts};
+  el('em_title').textContent='Ubah Retase';
+  el('em_hint').textContent=r.unit+' \u00B7 retase ke-'+r.no+' \u00B7 tercatat '+r.time;
+  emFill(r.unit,r.time,r.date,r.shift,canonRows([r])[0].dumping,r.material);
+  el('em_del').classList.remove('hide'); openModal();
+}
+/* Tambah retase pada baris DT tertentu (isi jam tap yang terlupa; urutan Data mengikuti jam) */
+function openAddSlot(gi,slot){
+  const g=rvGroups[gi]; if(!g) return;
+  const t=g.rows[0];
+  emCtx={mode:'add',tpl:t};
+  el('em_title').textContent='Tambah Retase';
+  el('em_hint').textContent='Data '+(slot+1)+' \u00B7 '+g.unit+' (urutan mengikuti jam tap)';
+  emFill(g.unit,'',t.date,t.shift,g.dumping,g.material);
+  el('em_del').classList.add('hide'); openModal();
+  setTimeout(()=>el('em_time').focus(),50);
+}
+/* Tambah retase bebas (DT / dumping / jam diisi sendiri) */
+function openAdd(){
+  const fr=filtered(), t=fr[0]||session||DB[DB.length-1];
+  if(!t){ toast('Belum ada data / sesi sebagai acuan'); return; }
+  emCtx={mode:'add',tpl:null};
+  el('em_title').textContent='Tambah Retase';
+  el('em_hint').textContent='Untuk retase yang lupa di-tap';
+  const date=v('f_date')||t.date, shift=v('f_shift')||t.shift;
+  emFill('', '', date, shift, '', '');
+  el('em_del').classList.add('hide'); openModal();
+  setTimeout(()=>el('em_unit').focus(),50);
+}
+function emTemplate(date,shift){
+  if(emCtx.tpl) return emCtx.tpl;
+  const fr=filtered().filter(r=>r.date===date&&r.shift===shift);
+  return fr[0]||DB.find(r=>r.date===date&&r.shift===shift)||session||filtered()[0]||DB[DB.length-1];
+}
+function emSave(){
+  if(!emCtx) return;
+  const unit=normDT(v('em_unit')), time=v('em_time'), date=v('em_date'), shift=v('em_shift');
+  let dump=v('em_dump'); if(dump===AREA_LAIN) dump=v('em_dump_lain').trim().replace(/\s+/g,' ');
+  const mat=v('em_mat');
+  if(!unit){ toast('DT Number wajib diisi'); el('em_unit').focus(); return; }
+  if(!/^\d{1,2}:\d{2}$/.test(time)){ toast('Jam wajib diisi'); el('em_time').focus(); return; }
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(date)){ toast('Tanggal wajib diisi'); return; }
+  if(v('em_dump')===AREA_LAIN && !dump){ toast('Tulis nama dumping area'); el('em_dump_lain').focus(); return; }
+  const ts0=csvTs(date,time,shift);
+  if(emCtx.mode==='edit'){
+    const r=DB.find(x=>x.ts===emCtx.ts); if(!r){ closeEdit(); return; }
+    const nts = (r.date===date && r.shift===shift && r.time===time) ? r.ts : uniqTs(ts0, r.ts);
+    Object.assign(r,{unit, ct:CT_OF[unit]||'', dumping:dump, material:mat, date, shift, time, ts:nts});
+    toast('Retase diperbarui \u00B7 '+unit+' @ '+time);
+  } else {
+    const t=emTemplate(date,shift), base={};
+    ['project','area','spv','checker','exca','excaCT','ff','bucket'].forEach(f=>{ base[f]=t[f]==null?'':t[f]; });
+    DB.push({...base, date, shift, unit, ct:CT_OF[unit]||'', dumping:dump, material:mat, no:0, time, ts:uniqTs(ts0)});
+    toast('Retase ditambahkan \u00B7 '+unit+' @ '+time);
+  }
+  if(!CT_OF[unit] && !DT_LIST.includes(unit) && !customEquips.includes(unit)) customEquips.unshift(unit);
+  renumberAll(); save(); saveState(); refreshDbStats();
+  closeEdit(); buildFilters(); onFilterChange();
+}
+function emDelete(){
+  if(!emCtx || emCtx.mode!=='edit') return;
+  const r=DB.find(x=>x.ts===emCtx.ts); if(!r){ closeEdit(); return; }
+  if(!confirm('Hapus retase '+r.unit+' pukul '+r.time+'?')) return;
+  DB=DB.filter(x=>x.ts!==emCtx.ts);
+  renumberAll(); save(); saveState(); refreshDbStats();
+  closeEdit(); buildFilters(); onFilterChange(); toast('Retase dihapus');
+}
+
+/* ---------- NOTES (Catatan Tambahan only) ---------- */
+function loadNotes(){
+  const n = NOTES[notesKey()] || {text:''};
+  el('n_notes').value = n.text || '';
+  const f = {Area:v('f_area'),SPV:v('f_spv'),Checker:v('f_checker'),Tanggal:v('f_date'),Shift:v('f_shift')};
+  el('notesCtx').innerHTML = 'Catatan tersimpan khusus untuk filter &rarr; '+
+    Object.keys(f).map(k=>`${k}: <b>${f[k]||'Semua'}</b>`).join(' &nbsp;|&nbsp; ');
+  el('savedTag').classList.remove('show');
+  renderOtherNotes();
+}
+function renderOtherNotes(){
+  const cur=notesKey(), box=el('notesOther');
+  const list=Object.keys(NOTES).filter(k=>k!==cur && NOTES[k] && (NOTES[k].text||'').trim());
+  box.innerHTML = list.length ? '<b>Catatan tersimpan lainnya</b> (ketuk untuk membuka):'+
+    list.map(k=>{ const t=NOTES[k].text.trim(); return `<div style="margin-top:4px;cursor:pointer;text-decoration:underline dotted" onclick="openNoteKey('${encodeURIComponent(k)}')">${esc(k.split('|').map(x=>x==='*'?'Semua':x).join(' | '))}: ${esc(t.length>60?t.slice(0,60)+'…':t)}</div>`; }).join('') : '';
+}
+function openNoteKey(enc){
+  const p=decodeURIComponent(enc).split('|');
+  ['f_area','f_spv','f_checker','f_date','f_shift'].forEach((id,i)=>{
+    const node=el(id), val=p[i]==='*'?'':p[i];
+    if([...node.options].some(o=>o.value===val)) node.value=val;
+  });
+  onFilterChange();
+}
+let saveT;
+function saveNotes(){
+  NOTES[notesKey()] = { text:v('n_notes') };
+  saveN();
+  renderOtherNotes();
+  el('savedTag').classList.add('show');
+  clearTimeout(saveT); saveT=setTimeout(()=>el('savedTag').classList.remove('show'),1500);
+}
+function addChip(t){
+  const ta=el('n_notes');
+  ta.value = ta.value.trim() ? ta.value.replace(/\s*$/,'')+'; '+t : t;
+  saveNotes(); ta.focus();
+}
+function currentNotes(){
+  const n = NOTES[notesKey()] || {};
+  return (n.text||'').replace(/\r?\n/g,' ');
+}
+
+/* ---------- CSV EXPORT ---------- */
+/* Setiap Session Setup (Project|Loading Area|SPV|Checker|Date|Shift) dipisah
+   menjadi blok sendiri; setup-nya menjadi HEADER blok, data di bawahnya.
+   Data dari session berbeda TIDAK digabung. */
+function sessKey(r){ return [r.project,r.area,r.spv,r.checker,r.date,r.shift,r.exca,r.excaCT,r.ff,r.bucket].map(x=>x==null?'':x).join('||'); }
+function coreKey(r){ return [r.project,r.area,r.spv,r.checker,r.date,r.shift].map(x=>x==null?'':x).join('||'); }
+function uniqJoin(rows,f){ return [...new Set(rows.map(r=>(r[f]==null?'':String(r[f])).trim()).filter(Boolean))].join(' / '); }
+/* Export: SELURUH data digabung jadi SATU Session Setup saja.
+   Bila nilai setup berbeda (Area, SPV, Checker, Tanggal, Shift, Exca, CT, Fill Factor, Bucket),
+   semuanya ditulis berurutan dipisah " / " pada header. */
+/* Export selalu untuk SATU Tanggal & SATU Shift:
+   Preview -> memakai filter Date/Shift bila dipilih; selain itu memakai Tanggal/Shift di Session Setup
+   (otomatis tanggal & jam perangkat, atau yang diinput manual). */
+function exportScope(onReview, data){
+  const date  = (onReview && v('f_date'))  || v('s_date')  || autoDate(autoShift());
+  const shift = (onReview && v('f_shift')) || v('s_shift') || autoShift();
+  return { date, shift, rows: data.filter(r=>r.date===date && r.shift===shift) };
+}
+function splitSessions(data, scope){
+  if(!data.length) return [];
+  const rows=canonRows(data).sort(cmpRow);       // urut per Dumping Area -> DT -> Material -> waktu
+  const meta={...rows[0]};
+  ['project','area','spv','checker','exca','excaCT','ff','bucket']
+    .forEach(f=>{ meta[f]=uniqJoin(rows,f); });
+  meta.date = scope ? scope.date : uniqJoin(rows,'date');
+  meta.shift = scope ? scope.shift : uniqJoin(rows,'shift');
+  // catatan: gabungkan catatan tiap kombinasi setup yang ada
+  meta._note=notesForRows(rows);
+  return [{ meta, rows }];
+}
+function sessionNote(m, multi, useFilterNote){
+  const parts=[];
+  if(m._note) parts.push(m._note);
+  if(useFilterNote){ const c=currentNotes(); if(c && !parts.some(p=>p.indexOf(c)>=0)) parts.push(c); }
+  return parts.join(' ; ');
+}
+/* Catatan cocok bila setiap bagian kuncinya sama dengan salah satu baris data ('*' = Semua) */
+function noteMatchesRow(key,r){
+  const p=key.split('|'), vals=[r.area,r.spv,r.checker,r.date,r.shift];
+  return p.length===5 && p.every((x,i)=>x==='*'||x===String(vals[i]==null?'':vals[i]));
+}
+function notesForRows(rows){
+  const out=[];
+  Object.keys(NOTES).forEach(k=>{
+    const t=(NOTES[k]&&NOTES[k].text||'').replace(/\r?\n/g,' ').trim();
+    if(t && rows.some(r=>noteMatchesRow(k,r)) && !out.includes(t)) out.push(t);
+  });
+  return out.join(' ; ');
+}
+function sessionHeader(out, idx, total, m, material, note){
+  out.push(['SESSION SETUP '+idx+(total>1?' / '+total:'')]);
+  out.push(['Project',m.project]);
+  out.push(['Loading Area',m.area]);
+  out.push(['SPV',m.spv]);
+  out.push(['Checker',m.checker]);
+  out.push(['Tanggal',m.date]);
+  out.push(['Shift',m.shift]);
+  out.push(['Unit Exca',m.exca||'']);
+  out.push(['CT Unit Exca',m.excaCT||'']);
+  out.push(['Fill Factor',m.ff||'']);
+  out.push(['Jumlah Bucket',bucketCsv(m.bucket)]);
+  if(material) out.push(['Material',material]);      // hanya bila filter material dipilih; 'Semua' tidak ditulis
+  out.push(['Catatan',note]);
+  out.push([]);
+}
+function exportCSV(){
+  syncSessionFromForm();
+  const onReview = currentScreen()==='screen3';
+  const all = onReview ? filtered() : DB;
+  if(!all.length){ toast('Tidak ada data untuk diexport'); return; }
+  const sc = exportScope(onReview, all);
+  if(!sc.rows.length){ toast('Tidak ada data untuk '+sc.date+' / '+sc.shift); return; }
+  const data = sc.rows;
+  const sessions = splitSessions(data, sc), multi = sessions.length>1;
+  const matF = onReview ? v('f_material') : '';
+  const out=[]; let grand=0;
+  sessions.forEach((s,i)=>{
+    const m=s.meta;
+    sessionHeader(out,i+1,sessions.length,m,matF,sessionNote(m,multi,onReview));
+    out.push(['DT Number','CT Number','Equipment','Dumping Area','Material','RetaseNo','Time','Timestamp']);
+    s.rows.forEach(r=>out.push([r.unit,r.ct||CT_OF[r.unit]||'',MASTER.equipType,
+      r.dumping||'',r.material||'',r.no,r.time,new Date(r.ts).toISOString()]));
+    out.push([]); out.push(['TOTAL RETASE',s.rows.length]);
+    grand+=s.rows.length;
+    if(i<sessions.length-1){ out.push([]); out.push([]); }
+  });
+  if(multi){ out.push([]); out.push(['GRAND TOTAL ('+sessions.length+' session)',grand]); }
+  download(csv(out),'retase_vale_long_'+stamp()+'.csv');
+}
+function exportWideCSV(){
+  syncSessionFromForm();
+  const all=filtered();
+  if(!all.length){ toast('Tidak ada data untuk diexport'); return; }
+  const sc = exportScope(true, all);
+  if(!sc.rows.length){ toast('Tidak ada data untuk '+sc.date+' / '+sc.shift); return; }
+  const data = sc.rows;
+  const sessions = splitSessions(data, sc), multi = sessions.length>1;
+  const out=[]; let grand=0;
+  sessions.forEach((s,i)=>{
+    const m=s.meta;
+    sessionHeader(out,i+1,sessions.length,m,v('f_material'),sessionNote(m,multi,true));
+    const groups=groupRows(s.rows, true);     // dikelompokkan per Dumping Area
+    // Tiap tap = 1 kolom Data berikutnya (urut waktu), tanpa pengelompokan per 30 menit.
+    const packedAll=groups.map(g=>tapCells(g.rows));
+    const maxCols=Math.max(1, ...packedAll.map(p=>p.length));
+    const head=['DT Number','Dumping Area','Material'];
+    for(let c=1;c<=maxCols;c++) head.push('Data '+c);
+    head.push('Retase'); out.push(head);
+    let total=0;
+    groups.forEach((g,gi)=>{
+      total+=g.rows.length;
+      const line=[g.unit, g.dumping||'', g.material||''];
+      const packed=packedAll[gi];
+      for(let c=0;c<maxCols;c++){
+        line.push(packed[c] || '');
+      }
+      line.push(g.rows.length); out.push(line);
+    });
+    out.push([]); out.push(['TOTAL RETASE','','', ...Array(maxCols).fill(''), total]);
+    grand+=total;
+    if(i<sessions.length-1){ out.push([]); out.push([]); }
+  });
+  if(multi){ out.push([]); out.push(['GRAND TOTAL ('+sessions.length+' session)',grand]); }
+  download(csv(out),'retase_vale_wide_'+stamp()+'.csv');
+}
+
+/* ---------- CSV IMPORT (upload) ----------
+   Membaca CSV hasil export aplikasi ini (Long maupun Wide) dan MENAMBAHKAN datanya ke perangkat.
+   - Data yang sama persis (DT, tanggal, shift, dumping, material, jam) dilewati -> aman diupload ulang.
+   - Wide: tiap jam di kolom "Data n" dibaca sebagai 1 retase (1 tap = 1 kolom; posisi kolom tidak dipakai). */
+function parseCSV(text){
+  text = String(text||'').replace(/^\uFEFF/, '');
+  const rows=[]; let row=[], cell='', q=false;
+  for(let i=0;i<text.length;i++){
+    const ch=text[i];
+    if(q){
+      if(ch==='"'){ if(text[i+1]==='"'){ cell+='"'; i++; } else q=false; }
+      else cell+=ch;
+    } else if(ch==='"'){ q=true; }
+    else if(ch===','){ row.push(cell); cell=''; }
+    else if(ch==='\n' || ch==='\r'){
+      if(ch==='\r' && text[i+1]==='\n') i++;
+      row.push(cell); cell=''; rows.push(row); row=[];
+    } else cell+=ch;
+  }
+  if(cell!=='' || row.length){ row.push(cell); rows.push(row); }
+  return rows;
+}
+function csvTimes(s){            // "09:20\n09:23" / "09.20, 09:23" -> ['09:20','09:23']
+  return String(s||'').split(/[\n,;\s]+/).map(x=>x.trim()).filter(Boolean)
+    .map(x=>{ const m=x.match(/^(\d{1,2})[:.](\d{2})$/); return m ? String(+m[1]).padStart(2,'0')+':'+m[2] : null; })
+    .filter(Boolean);
+}
+function csvTs(date, time, shift){   // Night pukul 00:00-05:59 jatuh pada hari kalender berikutnya dari tanggal shift
+  const [y,mo,d]=date.split('-').map(Number), [h,mi]=time.split(':').map(Number);
+  const dt=new Date(y,mo-1,d,h,mi,0,0);
+  if(shift==='Night' && h<6) dt.setDate(dt.getDate()+1);
+  return dt.getTime();
+}
+function importCSVText(text){
+  const rows=parseCSV(text);
+  let meta=null, hdr=null, sawTable=false, bad=0;
+  const parsed=[], noteList=[];
+  const pushMeta=()=>{ if(meta && meta.Catatan && String(meta.Catatan).trim()) noteList.push({meta,text:String(meta.Catatan).replace(/\r?\n/g,' ').trim()}); };
+  rows.forEach(row=>{
+    const a=String(row[0]==null?'':row[0]).trim();
+    if(row.every(c=>String(c).trim()==='')){ hdr=null; return; }
+    if(/^sep=/i.test(a)) return;                               // baris penanda pemisah untuk Excel
+    if(/^SESSION SETUP/i.test(a)){ pushMeta(); meta={}; hdr=null; return; }
+    if(a==='DT Number'){ hdr=row.map(x=>String(x).trim()); sawTable=true; return; }
+    if(/^(TOTAL RETASE|GRAND TOTAL)/i.test(a)){ hdr=null; return; }
+    if(!hdr){ if(meta) meta[a]=row[1]==null?'':String(row[1]); return; }
+    if(!meta){ bad++; return; }
+    const date=String(meta.Tanggal||'').trim(), shift=String(meta.Shift||'').trim();
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(date) || (shift!=='Day' && shift!=='Night')){ bad++; return; }
+    const bk=bucketFromCsv(meta['Jumlah Bucket']);
+    const base={ project:String(meta.Project||'').trim(), area:String(meta['Loading Area']||'').trim(),
+      spv:String(meta.SPV||'').trim(), checker:String(meta.Checker||'').trim(), date, shift,
+      exca:String(meta['Unit Exca']||'').trim(), excaCT:String(meta['CT Unit Exca']||'').trim(),
+      ff:String(meta['Fill Factor']||'').trim(), bucket:bk };
+    const col=n=>hdr.indexOf(n);
+    const unit=String(row[0]).trim(); if(!unit){ bad++; return; }
+    const iDump=col('Dumping Area'), iMat=col('Material');
+    const dumping=iDump>=0?String(row[iDump]||'').trim():'', material=iMat>=0?String(row[iMat]||'').trim():'';
+    if(col('Timestamp')>=0){                                   // ---- format LONG: 1 baris = 1 retase
+      const t=new Date(row[col('Timestamp')]); if(isNaN(t)){ bad++; return; }
+      const hh=String(t.getHours()).padStart(2,'0')+':'+String(t.getMinutes()).padStart(2,'0');
+      const iTime=col('Time'), time=(iTime>=0 && csvTimes(row[iTime])[0]) || hh;
+      parsed.push({...base, unit, ct:String(row[col('CT Number')]||'').trim(), dumping, material, time, ts:t.getTime()});
+    } else {                                                   // ---- format WIDE: kolom "Data n" berisi jam
+      // Tiap sel "Data n" = 1 tap (CSV versi lama dengan beberapa jam dalam 1 sel tetap terbaca semuanya).
+      hdr.forEach((h,i)=>{
+        if(!/^Data \d+$/i.test(h)) return;
+        csvTimes(row[i]).forEach(time=>parsed.push({...base, unit, ct:CT_OF[unit]||'', dumping, material, time, ts:csvTs(date,time,shift)}));
+      });
+    }
+  });
+  pushMeta();
+  if(!sawTable) return {error:'Format CSV tidak dikenali (tidak ada tabel "DT Number")'};
+  if(!parsed.length) return {error:'Tidak ada data retase yang bisa dibaca di CSV ini'+(bad?' ('+bad+' baris dilewati)':'')};
+
+  const dupKey=r=>[r.unit,r.date,r.shift,r.dumping||'',r.material||'',r.time].join('|');
+  const have=new Set(DB.map(dupKey)), usedTs=new Set(DB.map(r=>r.ts));
+  let added=0, dup=0;
+  parsed.forEach(r=>{
+    const k=dupKey(r); if(have.has(k)){ dup++; return; }
+    have.add(k);
+    while(usedTs.has(r.ts)) r.ts++;                            // ts harus unik (dipakai untuk hapus per baris)
+    usedTs.add(r.ts); DB.push(r); added++;
+    if(!CT_OF[r.unit] && !DT_LIST.includes(r.unit) && !customEquips.includes(r.unit)) customEquips.unshift(r.unit);
+  });
+  // penomoran ulang RetaseNo per DT dalam sesi yang sama
+  const grp=new Map();
+  DB.forEach(r=>{ const k=coreKey(r)+'##'+r.unit; if(!grp.has(k)) grp.set(k,[]); grp.get(k).push(r); });
+  grp.forEach(list=>list.sort((a,b)=>a.ts-b.ts).forEach((r,i)=>{ r.no=i+1; }));
+  // catatan: hanya bila filter Area|SPV|Checker|Tanggal|Shift yang sama belum punya catatan
+  let notes=0;
+  noteList.forEach(n=>{
+    const m=n.meta, key=[m['Loading Area'],m.SPV,m.Checker,m.Tanggal,m.Shift].map(x=>String(x==null?'':x).trim()||'*').join('|');
+    if(!(NOTES[key] && (NOTES[key].text||'').trim())){ NOTES[key]={text:n.text}; notes++; }
+  });
+  save(); saveN(); saveState(); refreshDbStats();
+  return {added, dup, bad, notes};
+}
+function importCSVFile(input){
+  const f=input.files && input.files[0]; if(!f) return;
+  const rd=new FileReader();
+  rd.onload=()=>{
+    let res;
+    try{ res=importCSVText(rd.result); }catch(e){ res={error:'Gagal membaca CSV: '+e.message}; }
+    input.value='';                                            // izinkan memilih file yang sama lagi
+    if(res.error){ toast(res.error); return; }
+    if(currentScreen()==='screen3'){ buildFilters(); onFilterChange(); }
+    toast('Upload selesai: '+res.added+' retase ditambahkan'+(res.dup?', '+res.dup+' duplikat dilewati':'')+
+          (res.bad?', '+res.bad+' baris tidak valid':'')+(res.notes?', '+res.notes+' catatan':''));
+    clearTimeout(toastT); toastT=setTimeout(()=>el('toast').classList.remove('show'),6000);
+  };
+  rd.onerror=()=>{ input.value=''; toast('File tidak bisa dibaca'); };
+  rd.readAsText(f);
+}
+
+/* ---------- helpers ---------- */
+function csv(a){return a.map(r=>r.map(c=>{
+  c=(c==null?'':''+c); return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c;}).join(',')).join('\n');}
+function download(t,name){
+  const b=new Blob(['\uFEFF'+'sep=,\r\n'+t],{type:'text/csv;charset=utf-8;'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=name; a.click();
+  toast('Exported '+name);
+}
+function stamp(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+p(d.getHours())+p(d.getMinutes());}
+function refreshDbStats(){
+  el('db_units').textContent=new Set(DB.map(r=>r.unit)).size;
+  el('db_retase').textContent=DB.length;
+  el('db_checkers').textContent=new Set(DB.map(r=>r.checker)).size;
+  el('db_days').textContent=new Set(DB.map(r=>r.date)).size;
+}
+function clearAll(){
+  if(confirm('Hapus SEMUA data retase & catatan di perangkat ini? Tidak bisa dibatalkan.')){
+    DB=[];NOTES={};save();saveN();refreshDbStats();try{renderReview();loadNotes();}catch(e){}
+    toast('Semua data dihapus');
+  }
+}
+function backToSetup(){ go('screen1'); refreshDbStats(); }
+function go(id){['screen1','screen2','screen3'].forEach(s=>el(s).classList.toggle('hide',s!==id));window.scrollTo(0,0);saveState();}
+function currentScreen(){return ['screen1','screen2','screen3'].find(s=>!el(s).classList.contains('hide'));}
+let toastT;
+function toast(m){const t=el('toast');t.textContent=m;t.classList.add('show');
+  clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),1800);}
+
+/* ---------- PERSISTENT STATE (setup, sesi aktif, halaman terakhir) ---------- */
+const SKEY = 'petrosea_retase_state_v1';
+const FORM_IDS = ['s_project','s_area','s_area_lain','s_spv','s_checker','s_date','s_shift',
+                  's_exca','s_exca_ct','s_ff','s_bucket'];
+let restoring = false;
+function saveState(){
+  if(restoring) return;
+  try{
+    const form = {}; FORM_IDS.forEach(id=>form[id]=el(id).value);
+    localStorage.setItem(SKEY, JSON.stringify({ form, dateManual, shiftManual, manualDay, customEquips,
+      screen: currentScreen(), reviewFrom, session, curEquip, curMaterial,
+      filters: ['f_area','f_spv','f_checker','f_date','f_shift','f_material'].reduce((o,id)=>{o[id]=el(id).value;return o;},{}),
+      dpSel: Array.from({length:NPOINT},(_,i)=>v('dp_sel_'+i)),
+      dpLain: Array.from({length:NPOINT},(_,i)=>v('dp_lain_'+i)) }));
+  }catch(e){}
+}
+function restoreState(){
+  let st = null;
+  try{ st = JSON.parse(localStorage.getItem(SKEY)); }catch(e){}
+  if(!st) return;
+  restoring = true;
+  try{
+    const f = st.form || {};
+    FORM_IDS.forEach(id=>{
+      if(f[id]==null) return;
+      const node = el(id);
+      if(id==='s_date'){ if(st.dateManual){ node.value=f[id]; dateManual=true; } return; }
+      if(id==='s_shift'){ if(st.shiftManual){ node.value=f[id]; shiftManual=true; } return; }
+      if(node.tagName==='SELECT'){ if([...node.options].some(o=>o.value===f[id]||o.text===f[id])) node.value=f[id]; }
+      else node.value = f[id];
+    });
+    manualDay = st.manualDay || '';
+    toggleAreaLain(); syncToday();
+    customEquips = Array.isArray(st.customEquips) ? st.customEquips : [];
+    curMaterial = st.curMaterial || ''; curMatAuto = true;
+    (st.dpSel||[]).forEach((x,i)=>{
+      const sel=el('dp_sel_'+i); if(!sel) return;
+      if([...sel.options].some(o=>o.value===x)) sel.value=x;
+      el('dp_lain_'+i).value = (st.dpLain||[])[i] || '';
+    });
+    if(st.session && (st.screen==='screen2' || st.screen==='screen3')){
+      session = st.session;
+      enterSession(st.curEquip);
+    }
+    if(st.screen==='screen3'){ pendingFilters = st.filters || null; showReview(); }
+    if(st.reviewFrom) reviewFrom = st.reviewFrom;
+  }catch(e){ console.error('restore gagal', e); }
+  restoring = false;
+  saveState();
+}
+['input','change'].forEach(ev=>el('screen1').addEventListener(ev, ()=>{ syncSessionFromForm(); saveState(); }));
+restoreState();
+window.addEventListener('pagehide', ()=>{ try{ if(el('screen3') && !el('screen3').classList.contains('hide')) saveNotes(); saveN(); save(); saveState(); }catch(e){} });
+document.addEventListener('visibilitychange', ()=>{ if(document.hidden){ try{ saveN(); save(); saveState(); }catch(e){} } });
+</script>
+</body>
+</html>
